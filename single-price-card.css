@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+/* * ===== CUSTOM VARIABLES ===== */
+:root {
+  --fm-pry-teal500: hsl(179, 62%, 43%);
+  --fm-pry-green400: hsl(71, 73%, 54%);
+  --fm-neu-teal100: hsl(204, 43%, 93%);
+  --fm-neu-gray500: hsl(218, 22%, 67%);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Karla, sans-serif;
+  font-size: 16px;
+  background-color: var(--fm-neu-teal100);
+  color: var(--fm-neu-teal100);
+  min-height: 100vh;
+}
+
+/* * ===== CONTAINER WRAPPER ===== */
+.container-wrapper {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* * ===== CONTAINER ===== */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 85%;
+}
+
+/* * ===== HEADER SECTION ===== */
+header,
+.price,
+.why-us {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+}
+
+header {
+  background-color: white;
+}
+
+header h3 {
+  color: var(--fm-pry-teal500);
+  margin: 10px 0;
+}
+header h4 {
+  color: var(--fm-pry-green400);
+  margin: 10px 0;
+}
+header p {
+  color: var(--fm-neu-gray500);
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 2;
+}
+
+/* * ===== PRICE CARD ===== */
+.price {
+  background-color: var(--fm-pry-teal500);
+  gap: 12px;
+}
+.price h4 {
+  color: var(--fm-neu-teal100);
+}
+.price .pricetag {
+  font-size: 25px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pricetag span {
+  font-size: 15px;
+  font-weight: 400;
+  color: hsla(203, 44%, 93%, 0.655);
+}
+
+.price button {
+  background-color: var(--fm-pry-green400);
+  padding: 15px;
+  border-radius: 5px;
+  border: none;
+  color: var(--fm-neu-teal100);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 10px 0;
+  transition: all 600ms;
+}
+.price button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.564);
+  color: black;
+}
+
+/* * ===== WHY US ===== */
+.why-us {
+  background-color: hsla(179, 62%, 44%, 0.841);
+}
+.why-us h4 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.why-us p {
+  color: var(--fm-neu-teal100);
+  font-size: 13px;
+  margin: 2px 0;
+}
+
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  color: black;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+@media screen and (min-width: 500px) {
+  main {
+    width: 80%;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  main {
+    display: grid;
+    grid-template-areas: "header header" "price why-us";
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: 60%;
+  }
+  header {
+    grid-area: header;
+  }
+  .price {
+    grid-area: price;
+  }
+  .why-us {
+    grid-area: why-us;
+  }
+}
